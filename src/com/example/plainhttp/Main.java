@@ -26,6 +26,13 @@ public class Main {
         });
         server.createContext("/health", exchange -> send(exchange, 200, "{\"status\": \"ok\"}"));
 
+        
+        server.createContext("/time", exchange -> {
+            String now = java.time.Instant.now().toString();
+            send(exchange, 200, "{\"now\": \"" + now + "\"}");
+        });
+
+
         // One virtual thread per request (Java 21+). Cheap, and blocking I/O is fine.
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         server.start();
