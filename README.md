@@ -18,6 +18,7 @@ In another terminal:
 curl 'localhost:8080/hello'                     # {"message": "Hello, world!"}
 curl 'localhost:8080/hello?name=Ada+Lovelace'   # {"message": "Hello, Ada Lovelace!"}
 curl 'localhost:8080/health'                    # {"status": "ok"}
+curl 'localhost:8080/time'                      # {"now": "2026-12-02T19:41:12.345Z"}
 curl -i 'localhost:8080/nope'                   # 404
 ```
 
